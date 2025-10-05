@@ -20,12 +20,9 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(req -> req
                     .requestMatchers("/contact/**").permitAll()
-                    .requestMatchers("/delete/**").denyAll()
-                .anyRequest().authenticated()
+                     .anyRequest().authenticated()
             )
-                //.formLogin(withDefaults());
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .httpBasic(withDefaults());
+             .httpBasic(withDefaults());
         return http.build();
     }
 }
